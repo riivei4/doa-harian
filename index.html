@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Doa Harian — Kumpulan Doa, Dzikir & Sholawat Bersanad</title>
+  <meta name="description" content="Kumpulan doa, wirid, dzikir, dan sholawat bersumber hadis, riwayat, dan sanad. Dilengkapi Mode Haid/Nifas dan bisa dipakai offline." />
+  <meta name="theme-color" content="#4A7C59" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <img src="./icon.svg" alt="" width="32" height="32" />
+        </div>
+        <div>
+          <h1 class="brand-title">Doa Harian</h1>
+          <p class="brand-subtitle" id="status-subtitle">Bersumber Hadis, Riwayat &amp; Sanad</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-install-pwa" class="icon-btn hidden" title="Install Aplikasi ke HP" aria-label="Install Aplikasi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </button>
+        <button id="btn-dark-mode" class="icon-btn" title="Ubah Mode Terang/Gelap" aria-label="Mode Gelap">
+          <span id="dark-mode-icon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="offline-banner" class="offline-banner hidden">
+      <span>✈️ Mode Offline Aktif — Seluruh bacaan tersimpan tetap dapat dibaca.</span>
+    </div>
+
+    <main class="main-content">
+      <section id="view-home" class="view active">
+        <div class="muslimah-card" id="muslimah-card">
+          <div class="muslimah-info">
+            <div class="muslimah-title-row">
+              <span class="badge-soft">Khusus Muslimah</span>
+              <h2>Mode Haid &amp; Nifas</h2>
+            </div>
+            <p id="haid-desc">Aktifkan untuk menyaring &amp; melihat panduan fikih bacaan saat berhalangan.</p>
+          </div>
+          <label class="switch" aria-label="Aktifkan Mode Haid dan Nifas">
+            <input type="checkbox" id="toggle-haid-mode" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="search-box">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="search" id="search-input" placeholder="Cari doa, dzikir, sholawat, hajat, atau perawi..." autocomplete="off" />
+          <button id="btn-clear-search" class="clear-btn hidden" aria-label="Hapus pencarian">✕</button>
+        </div>
+
+        <div class="categories-scroll" id="category-chips"></div>
+
+        <div class="section-header">
+          <h3 id="list-heading">Semua Amalan</h3>
+          <span class="count-pill" id="prayer-count">0 bacaan</span>
+        </div>
+
+        <div id="prayer-list" class="prayer-list"></div>
+      </section>
+
+      <section id="view-favorites" class="view">
+        <div class="section-header">
+          <h3>Amalan Favoritku</h3>
+          <span class="count-pill" id="fav-count">0 tersimpan</span>
+        </div>
+        <div id="favorites-list" class="prayer-list"></div>
+      </section>
+
+      <section id="view-tasbih" class="view">
+        <div class="tasbih-wrapper">
+          <div class="tasbih-header">
+            <h3>Tasbih Digital</h3>
+            <p>Ketuk lingkaran di bawah untuk menghitung wirid &amp; sholawat</p>
+          </div>
+          <div class="tasbih-targets">
+            <button class="target-chip active" data-target="33">33x</button>
+            <button class="target-chip" data-target="99">99x</button>
+            <button class="target-chip" data-target="100">100x</button>
+            <button class="target-chip" data-target="1000">1000x</button>
+            <button class="target-chip" data-target="0">Bebas</button>
+          </div>
+          <button id="tasbih-tap-area" class="tasbih-circle" type="button">
+            <span class="tasbih-label">Ketuk di sini</span>
+            <span id="tasbih-number" class="tasbih-number">0</span>
+            <span id="tasbih-target-label" class="tasbih-sub">Target: 33</span>
+          </button>
+          <div class="tasbih-controls">
+            <button id="btn-tasbih-reset" class="btn-secondary">↺ Reset</button>
+            <button id="btn-tasbih-vibrate" class="btn-secondary">📳 Getar: ON</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-hafalan" class="view">
+        <div class="section-header">
+          <h3>Latihan Hafalan</h3>
+          <span class="count-pill">Ketuk teks untuk mengintip</span>
+        </div>
+        <div class="hafalan-controls-card">
+          <label for="hafalan-select" class="input-label">Pilih Doa / Wirid yang ingin dihafalkan:</label>
+          <select id="hafalan-select" class="select-input"></select>
+          <div class="hafalan-toggles">
+            <button id="btn-mask-arab" class="btn-outline active">Sembunyikan Arab</button>
+            <button id="btn-mask-arti" class="btn-outline">Sembunyikan Arti</button>
+          </div>
+        </div>
+        <div id="hafalan-card" class="hafalan-card"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navigasi Utama">
+      <button class="nav-item active" data-tab="home">
+        <span class="nav-icon">📖</span>
+        <span class="nav-text">Beranda</span>
+      </button>
+      <button class="nav-item" data-tab="favorites">
+        <span class="nav-icon">🔖</span>
+        <span class="nav-text">Favorit</span>
+      </button>
+      <button class="nav-item" data-tab="tasbih">
+        <span class="nav-icon">📿</span>
+        <span class="nav-text">Tasbih</span>
+      </button>
+      <button class="nav-item" data-tab="hafalan">
+        <span class="nav-icon">🧠</span>
+        <span class="nav-text">Hafalan</span>
+      </button>
+    </nav>
+
+    <div id="detail-view" class="detail-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+      <div class="detail-header">
+        <button id="btn-close-detail" class="btn-back" aria-label="Kembali">← Kembali</button>
+        <div class="detail-header-actions">
+          <button id="btn-detail-bookmark" class="icon-btn" title="Simpan ke Favorit" aria-label="Simpan Favorit">☆</button>
+        </div>
+      </div>
+      <div class="detail-body">
+        <div class="detail-meta">
+          <span id="detail-category" class="badge-category">Kategori</span>
+          <span id="detail-haid-badge" class="badge-haid">Status</span>
+        </div>
+        <h2 id="detail-title" class="detail-title">Judul Doa</h2>
+
+        <div class="reader-toolbar">
+          <div class="font-controls">
+            <button id="btn-font-dec" class="tool-btn" aria-label="Perkecil teks Arab">A-</button>
+            <button id="btn-font-inc" class="tool-btn" aria-label="Perbesar teks Arab">A+</button>
+          </div>
+          <div class="toggle-controls">
+            <button id="btn-toggle-latin" class="tool-btn active">Latin</button>
+            <button id="btn-toggle-arti" class="tool-btn active">Arti</button>
+          </div>
+        </div>
+
+        <div class="reading-box">
+          <p id="detail-arabic" class="arabic-text" dir="rtl" lang="ar"></p>
+          <p id="detail-latin" class="latin-text"></p>
+          <p id="detail-translation" class="translation-text"></p>
+        </div>
+
+        <div id="mini-tasbih-box" class="mini-tasbih hidden">
+          <div class="mini-tasbih-info">
+            <span>Hitungan Amalan</span>
+            <strong id="mini-tasbih-target">0 / 33</strong>
+          </div>
+          <div class="mini-tasbih-actions">
+            <button id="btn-mini-reset" class="btn-mini-reset" title="Reset hitungan">↺</button>
+            <button id="btn-mini-tap" class="btn-mini-tap">Ketuk +1</button>
+          </div>
+        </div>
+
+        <details class="sanad-accordion" open>
+          <summary class="sanad-summary">
+            <span>📜 Sumber Hadis, Riwayat &amp; Sanad</span>
+            <span class="chevron">▾</span>
+          </summary>
+          <div class="sanad-content">
+            <div class="sanad-row">
+              <strong>Sumber / Perawi:</strong>
+              <p id="detail-source"></p>
+            </div>
+            <div class="sanad-row">
+              <strong>Keterangan Sanad &amp; Kitab:</strong>
+              <p id="detail-sanad"></p>
+            </div>
+            <div class="sanad-row">
+              <strong>Panduan Muslimah (Haid/Nifas):</strong>
+              <p id="detail-haid-note"></p>
+            </div>
+            <div class="sanad-row" id="detail-fadhilah-row">
+              <strong>Keutamaan / Waktu Baca:</strong>
+              <p id="detail-fadhilah"></p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
